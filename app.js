@@ -59,10 +59,10 @@ function requireLogin(req, res, next) {
 app.get('/', async (req, res) => {
     try {
         const [jobs] = await pool.query(
-            `SELECT jobTitle, company, location
+            `SELECT id, jobTitle, company, location
              FROM active_postings
              WHERE exp >= CURDATE()
-             ORDER BY posted DESC
+             ORDER BY id DESC
              LIMIT 5`
         );
         res.render('home', { jobs });
@@ -157,7 +157,7 @@ app.get('/jobs', async (req, res) => {
         const [jobs] = await pool.query(
             `SELECT * FROM active_postings
             WHERE exp >= CURDATE()
-             ORDER BY posted DESC`
+            ORDER BY id DESC`
         );
         res.render('jobs', { jobs });
     } catch (err) {
