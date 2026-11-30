@@ -30,19 +30,6 @@ document.getElementById("job-form").onsubmit = () => {
         document.getElementById("err-location").style.display = "block";
         isValid = false;
     }
-
-    // Validates If Hour Type Isn't Selected
-    let hourSelected = false;
-    let hourOptions = document.getElementsByName("hourType");
-    for (let i = 0; i < hourOptions.length; i++) {
-        if (hourOptions[i].checked)
-            hourSelected = true;
-    }
-
-    if (!hourSelected) {
-        document.getElementById("err-hourType").style.display = "block";
-        isValid = false;
-    }
     
     // Validates If Job Tyoe Type Isn't Selected
     let typeSelected = false;
@@ -57,16 +44,9 @@ document.getElementById("job-form").onsubmit = () => {
         isValid = false;
     }
 
-    // Validates If Date Isn't Offered
-    let postDate = document.getElementById("postDate").value;
-    if (postDate === "") {
-        document.getElementById("err-postDate").style.display = "block";
-        isValid = false;
-    }
-
     // Check that expiration date is after post date
     let expirationDate = document.getElementById("expirationDate").value;
-    if (expirationDate === "" || expirationDate < postDate) {
+    if (expirationDate === "") {
         document.getElementById("err-expirationDate").style.display = "block";
         isValid = false;
     }

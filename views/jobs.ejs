@@ -28,7 +28,6 @@
                         <th>Location</th>
                         <th>Type</th>
                         <th>Hours</th>
-                        <th>Post Date</th>
                         <th>Expires</th>
                         <th>Application</th>
                     </tr>
@@ -42,7 +41,6 @@
                             <td><%= job.location %></td>
                             <td><%= job.type %></td>
                             <td><%= job.hours %></td>
-                            <td><%= job.posted %></td>
                             <td><%= job.exp %></td>
                             <td><a href="<%= job.appLink %>" target="_blank">Apply Now</a></td>
                         </tr>
@@ -66,10 +64,10 @@
             // Allow sorting but not for the application column
             new DataTable('#job-table', {
                 columnDefs: [
-                    { targets: 8, orderable: false }
+                    { targets: 7, orderable: false }
 
                 ],
-                order: [[6, 'desc']],
+                order: [],
 
                 language: { emptyTable: 'There are no current job listings. Please check back soon!' }
             });

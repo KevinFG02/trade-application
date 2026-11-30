@@ -119,8 +119,8 @@ app.post('/submit-job', async(req, res) => {
         const job = req.body;
 
         const sql = `INSERT INTO active_postings 
-                     (jobTitle, company, trade, location, type, hours, posted, exp, appLink) 
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+                     (jobTitle, company, trade, location, type, hours, exp, appLink) 
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
 
 
         // Create an array of parameters for each ? placeholder in order
@@ -130,8 +130,7 @@ app.post('/submit-job', async(req, res) => {
             job.tradeArea,
             job.location,
             job.jobType,
-            job.hourType,
-            job.postDate,
+            job.hourType || null,
             job.expirationDate,
             job.applicationUrl
         ];
