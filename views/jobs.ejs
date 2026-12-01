@@ -41,7 +41,7 @@
                             <td><%= job.location %></td>
                             <td><%= job.type %></td>
                             <td><%= job.hours %></td>
-                            <td><%= job.exp %></td>
+                            <td><%= new Date(job.exp).toISOString().split('T')[0] %></td>
                             <td><a href="<%= job.appLink %>" target="_blank">Apply Now</a></td>
                         </tr>
                     <% }); %>
