@@ -24,14 +24,14 @@ document.getElementById("job-form").onsubmit = () => {
         isValid = false;
     }
 
-    // Validates If The Location Input Is Emtpy
+    // Validates If The Location Input Is Empty
     let location = document.getElementById("location").value.trim();
     if (location === "") {
         document.getElementById("err-location").style.display = "block";
         isValid = false;
     }
     
-    // Validates If Job Tyoe Type Isn't Selected
+    // Validates If Job Type Isn't Selected
     let typeSelected = false;
     let typeOptions = document.getElementsByName("jobType");
     for (let i = 0; i < typeOptions.length; i++) {
