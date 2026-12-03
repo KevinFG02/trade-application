@@ -11,6 +11,7 @@
         <!-- Add data table resources -->
         <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
         <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
+        <script src="scripts/jobs.js" defer></script>
         <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
     </head>
     <body>
@@ -20,9 +21,9 @@
         <div id="main">
             <!-- Data Table For Jobs -->
             
-                
-            <select id="tradeSort" name="tradeSort">
-                <option value="">Filter By Trade</option>
+            <p>Filter by Trade Area:</p>
+            <select id="filter-trade" name="filter-trade">
+                <option value="">All Trades</option>
                 <option value="Welding">Welding</option>
                 <option value="Automotive">Automotive</option>
                 <option value="Manufacturing">Manufacturing</option>
@@ -58,6 +59,10 @@
                     <% }); %>
                 </tbody>
             </table>
+
+            <p id="no-jobs-message" style="display: none;">
+                There are no jobs for this trade area right now. Please check back soon!
+            </p>
         </div>
 
         <!-- Footer -->
@@ -72,7 +77,8 @@
                 ],
                 order: [],
 
-                language: { emptyTable: 'There are no current job listings. Please check back soon!' }
+                language: { emptyTable: 'There are no current job listings. Please check back soon!'
+                }
             });
         </script>
     </body>
