@@ -59,7 +59,7 @@ function requireLogin(req, res, next) {
 app.get('/', async (req, res) => {
     try {
         const [jobs] = await pool.query(
-            `SELECT id, jobTitle, company, location
+            `SELECT id, jobTitle, company, location, appLink
              FROM active_postings
              WHERE exp >= CURDATE()
              ORDER BY id DESC
