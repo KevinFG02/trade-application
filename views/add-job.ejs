@@ -36,13 +36,10 @@
                 <legend>Trade Area</legend>
                 <select id="tradeArea" name="tradeArea">
                     <option value="">-- Select a trade --</option>
-                    <option value="Welding">Welding</option>
-                    <option value="Automotive">Automotive</option>
-                    <option value="Manufacturing">Manufacturing</option>
-                    <option value="Carpentry">Carpentry</option>
-                    <option value="Mechatronics">Mechatronics</option>
-                </select>
-                <span class="error" id="err-tradeArea">Please select a trade area.</span>
+                    <% trades.forEach(job => { %>
+                    <option value=<%= job.trade %>><%= job.trade %></option>
+                    <% }); %>
+                </select><span class="error" id="err-tradeArea">Please select a trade area.</span>
             </fieldset>
 
             <fieldset id="loc-sect">

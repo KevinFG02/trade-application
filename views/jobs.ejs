@@ -26,11 +26,9 @@
             <p>Filter by Trade Area:</p>
             <select id="filter-trade" name="filter-trade">
                 <option value="">All Trades</option>
-                <option value="Welding">Welding</option>
-                <option value="Automotive">Automotive</option>
-                <option value="Manufacturing">Manufacturing</option>
-                <option value="Carpentry">Carpentry</option>
-                <option value="Mechatronics">Mechatronics</option>
+                <% trades.forEach(job => { %>
+                <option value=<%= job.trade %>><%= job.trade %></option>
+                <% }); %>
             </select>
             
             <table id="job-table" class="display">
