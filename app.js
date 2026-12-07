@@ -89,7 +89,7 @@ app.post('/login', (req, res) => {
             req.session.loggedIn = true;
             app.locals.isAdmin = true;
 
-            res.redirect('/');
+            res.redirect('/add-job');
     } else {
         res.render('login', { error: 'Invalid username or password'});
     }
