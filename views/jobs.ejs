@@ -13,6 +13,8 @@
         <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
         <script src="scripts/jobs.js" defer></script>
         <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
+        <link href="https://cdn.datatables.net/responsive/4.1.1/css/responsive.dataTables.min.css" rel="stylesheet">
+        <script src="https://cdn.datatables.net/responsive/4.1.1/js/dataTables.responsive.min.js"></script>
     </head>
     <body>
         <!-- Header -->
@@ -77,8 +79,22 @@
                 ],
                 order: [],
 
+                responsive: true,
+                columns: [
+                    { responsivePriority: 1 },
+                    { responsivePriority: 3 },
+                    { responsivePriority: 4 },
+                    { responsivePriority: 5 },
+                    { responsivePriority: 6 },
+                    { responsivePriority: 7 },
+                    { responsivePriority: 2 },
+                    { responsivePriority: 0 }
+                ],
+
                 language: { emptyTable: 'There are no current job listings. Please check back soon!'
                 }
+
+                
             });
         </script>
     </body>
