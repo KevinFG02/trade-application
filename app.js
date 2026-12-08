@@ -16,8 +16,6 @@ const app = express();
 
 const PORT = 3008;
 
-app.locals.isAdmin = false;
-
 // Connection Pool
 const pool = mysql2.createPool({
     // These values come from the .env file
@@ -45,6 +43,11 @@ app.use(session({
     saveUninitialized: false,
     cookie: { maxAge: 1000 * 60 * 60 }
 }));
+
+app.use((req, res, next) => {
+    res.locals.isAdmin = req.session.loggedIn || false;
+    next();
+});
 
 // requiredLogin Middleware
 function requireLogin(req, res, next) {
@@ -94,7 +97,6 @@ app.post('/login', (req, res) => {
         password === process.env.ADMIN_PASSWORD) {
 
             req.session.loggedIn = true;
-            app.locals.isAdmin = true;
             res.redirect('/add-job');
     } else {
         res.render('login', { error: 'Invalid username or password', 
@@ -106,7 +108,6 @@ app.post('/login', (req, res) => {
 // Ends Session And Sents User Back To Home Page
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        app.locals.isAdmin = false;
         res.redirect('/');
     });
 });
