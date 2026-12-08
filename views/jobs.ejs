@@ -52,7 +52,7 @@
                             <td><%= job.location %></td>
                             <td><%= job.type %></td>
                             <td><%= job.hours %></td>
-                            <td data-order="<%= job.exp %>"><%= new Date(job.exp).toLocaleDateString() %></td>
+                            <td data-order="<%= job.exp %>"><%= new Date(job.exp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) %></td>
                             <td><a href="<%= job.appLink %>" target="_blank">Apply Now</a></td>
                         </tr>
                     <% }); %>
