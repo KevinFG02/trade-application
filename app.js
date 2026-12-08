@@ -109,12 +109,12 @@ app.get('/add-job', requireLogin, (req, res) => {
 });
 
 // Render the confirmation page with the list of jobs
-app.get('/confirm', (req, res) => {
+app.get('/confirm', requireLogin, (req, res) => {
     res.render('confirm');
 });
 
 // Save the submitted job with a timestamp, then show the confirmation page
-app.post('/submit-job', async(req, res) => {
+app.post('/submit-job', requireLogin, async(req, res) => {
     try {
         const job = req.body;
 
