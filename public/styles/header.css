@@ -6,6 +6,7 @@
     display: inline-block;
     max-width: 10%;
     min-width: 120px;
+    padding: 10px;
 }
 
 #site-nav {
