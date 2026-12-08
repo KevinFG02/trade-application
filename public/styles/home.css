@@ -25,7 +25,6 @@ footer {
 #hero {
     padding: 2.5rem 1rem;
     text-align: center;
-    border-bottom: 3px solid var(--primary);
 }
 
 #hero h1 {
@@ -50,20 +49,15 @@ footer {
 }
 
 main {
-    width: 90%;
     margin: 1.5rem auto;
     padding: 1rem 0;
     background-color: var(--primary);
-    border-radius: 10px;
 }
 
 .recentJob {
-    width: 70%;
-    margin: 0.5rem auto 0 auto;
     padding: 0.7rem 1rem;
     box-sizing: border-box;
     background-color: white;
-    border-radius: 8px;
 }
 
 .recentJob a {
@@ -78,4 +72,42 @@ main {
 
 #linkToGRC {
     color: var(--primary);
+}
+
+@media (min-width: 375px) {
+    main {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    #hero {
+        border-bottom: none;
+    }
+
+    #hero {
+        border-bottom: none;
+    }
+
+    .recentJob {
+        width: 95%;
+        margin: .5rem auto;
+        border-radius: 0;
+    }
+}
+
+@media (min-width: 1000px) {
+    main {
+        width: 90%;
+        border-radius: 10px;
+    }
+
+    #hero {
+        border-bottom: 3px solid var(--primary);
+    }
+
+    .recentJob {
+        width: 70%;
+        margin: 0.5rem auto 0 auto;
+        border-radius: 8px;
+    }
 }

@@ -2,7 +2,6 @@ footer {
     display: grid;
     grid-template-areas: 
     "Area 1" "Area 2" "Area 3";
-    grid-template-columns: 1fr 2fr 1fr;
     background-color: var(--primary);
     color: white;
     padding: .5rem;
@@ -16,16 +15,33 @@ footer div ul {
 
 footer div h3 {
     margin: 1rem 0 0 0;
-    font-size: .8rem;
     text-align: center;
 }
 
 .footerLinks {
     text-decoration: none;
     color: white;
-    font-size: .7rem;
+    font-size: .8rem;
 }
 
 .footerLinks:hover {
     text-decoration: underline;
+}
+
+@media (min-width: 375px) {
+    footer {
+        grid-template-columns: 1fr 0fr 1fr;
+        padding: 0 0 .5rem 0;
+    }
+
+    footer div h3 {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1000px) {
+    footer {
+        grid-template-columns: 1fr 2fr 1fr;
+        padding: .5rem;
+    }
 }
