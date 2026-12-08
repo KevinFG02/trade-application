@@ -172,7 +172,7 @@ app.get('/jobs', async (req, res) => {
         const [jobs] = await pool.query(
             `SELECT * FROM active_postings
             WHERE exp >= CURDATE()
-            ORDER BY id DESC`
+            ORDER BY timestamp DESC, id ASC`
         );
         const [trades] = await pool.query(
             `SELECT trade FROM valid_trades
