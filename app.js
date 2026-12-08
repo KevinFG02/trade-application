@@ -52,6 +52,7 @@ app.use((req, res, next) => {
 // requiredLogin Middleware
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
+        res.set('Cache-Control', 'no-store');
         next();
     } else {
         res.redirect('/login');
@@ -108,6 +109,7 @@ app.post('/login', (req, res) => {
 // Ends Session And Sents User Back To Home Page
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
+        res.clearCookie('connect.sid');
         res.redirect('/');
     });
 });
