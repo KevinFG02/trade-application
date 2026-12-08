@@ -64,7 +64,7 @@ app.get('/', async (req, res) => {
         const [jobs] = await pool.query(
             `SELECT * FROM active_postings
              WHERE exp >= CURDATE()
-             ORDER BY id DESC`
+             ORDER BY timestamp DESC, id ASC`
         );
         const [trades] = await pool.query(
             `SELECT trade FROM valid_trades
@@ -163,27 +163,6 @@ app.post('/submit-job', requireLogin, async(req, res) => {
         // If ANYTHING goes wrong, this runs
         console.error('Error inserting submission:', err);
         res.status(500).send('Sorry, we could not save your job listing. Please go back and try again.');
-    }
-});
-
-// Jobs Route
-app.get('/jobs', async (req, res) => {
-    // Returns A Query With The Necessary Data
-    try {
-        const [jobs] = await pool.query(
-            `SELECT * FROM active_postings
-            WHERE exp >= CURDATE()
-            ORDER BY timestamp DESC, id ASC`
-        );
-        const [trades] = await pool.query(
-            `SELECT trade FROM valid_trades
-             ORDER BY trade ASC`
-        );
-        res.render('jobs', { jobs, trades });
-    } catch (err) {
-        // Returns Error
-        console.error('Error loading jobs:', err);
-        res.status(500).send('Sorry, we could not load the job listings. Please try again later.');
     }
 });
 
