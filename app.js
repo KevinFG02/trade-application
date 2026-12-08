@@ -59,20 +59,21 @@ function requireLogin(req, res, next) {
     }
 }
 
-// Define routes for the application
 app.get('/', async (req, res) => {
     try {
         const [jobs] = await pool.query(
-            `SELECT id, jobTitle, company, location, appLink
-             FROM active_postings
+            `SELECT * FROM active_postings
              WHERE exp >= CURDATE()
-             ORDER BY id DESC
-             LIMIT 5`
+             ORDER BY id DESC`
         );
-        res.render('home', { jobs });
+        const [trades] = await pool.query(
+            `SELECT trade FROM valid_trades
+             ORDER BY trade ASC`
+        );
+        res.render('home', { jobs, trades });
     } catch (err) {
-        console.error('Error loading recent jobs:', err);
-        res.render('home', { jobs: [] });
+        console.error('Error loading jobs:', err);
+        res.status(500).send('Sorry, we could not load the job listings. Please try again later.');
     }
 });
 
