@@ -11,7 +11,10 @@
         <!-- Add data table resources -->
         <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
         <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
+        <script src="scripts/jobs.js" defer></script>
         <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
+        <link href="https://cdn.datatables.net/responsive/4.1.1/css/responsive.dataTables.min.css" rel="stylesheet">
+        <script src="https://cdn.datatables.net/responsive/4.1.1/js/dataTables.responsive.min.js"></script>
     </head>
     <body>
         <!-- Header -->
@@ -20,14 +23,12 @@
         <div id="main">
             <!-- Data Table For Jobs -->
             
-            
-            <select id="tradeSort" name="tradeSort">
-                <option value="">Filter By Trade</option>
-                <option value="Welding">Welding</option>
-                <option value="Automotive">Automotive</option>
-                <option value="Manufacturing">Manufacturing</option>
-                <option value="Carpentry">Carpentry</option>
-                <option value="Mechatronics">Mechatronics</option>
+            <p>Filter by Trade Area:</p>
+            <select id="filter-trade" name="filter-trade">
+                <option value="">All Trades</option>
+                <% trades.forEach(job => { %>
+                <option value=<%= job.trade %>><%= job.trade %></option>
+                <% }); %>
             </select>
             
             <table id="job-table" class="display">
@@ -58,6 +59,10 @@
                     <% }); %>
                 </tbody>
             </table>
+
+            <p id="no-jobs-message" style="display: none;">
+                There are no jobs for this trade area right now. Please check back soon!
+            </p>
         </div>
 
         <!-- Footer -->
@@ -72,7 +77,22 @@
                 ],
                 order: [],
 
-                language: { emptyTable: 'There are no current job listings. Please check back soon!' }
+                responsive: true,
+                columns: [
+                    { responsivePriority: 1 },
+                    { responsivePriority: 3 },
+                    { responsivePriority: 4 },
+                    { responsivePriority: 5 },
+                    { responsivePriority: 6 },
+                    { responsivePriority: 7 },
+                    { responsivePriority: 2 },
+                    { responsivePriority: 0 }
+                ],
+
+                language: { emptyTable: 'There are no current job listings. Please check back soon!'
+                }
+
+                
             });
         </script>
     </body>

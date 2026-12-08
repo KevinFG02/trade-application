@@ -59,7 +59,7 @@ function requireLogin(req, res, next) {
 app.get('/', async (req, res) => {
     try {
         const [jobs] = await pool.query(
-            `SELECT id, jobTitle, company, location
+            `SELECT id, jobTitle, company, location, appLink
              FROM active_postings
              WHERE exp >= CURDATE()
              ORDER BY id DESC
@@ -89,7 +89,7 @@ app.post('/login', (req, res) => {
             req.session.loggedIn = true;
             app.locals.isAdmin = true;
 
-            res.redirect('/');
+            res.redirect('/add-job');
     } else {
         res.render('login', { error: 'Invalid username or password'});
     }
@@ -104,8 +104,12 @@ app.get('/logout', (req, res) => {
 });
 
 // Render the add-job page
-app.get('/add-job', requireLogin, (req, res) => {
-    res.render('add-job');
+app.get('/add-job', requireLogin, async(req, res) => {
+    const [trades] = await pool.query(
+            `SELECT trade FROM valid_trades
+             ORDER BY trade ASC`
+        );
+    res.render('add-job', { trades });
 });
 
 // Render the confirmation page with the list of jobs
@@ -159,7 +163,11 @@ app.get('/jobs', async (req, res) => {
             WHERE exp >= CURDATE()
             ORDER BY id DESC`
         );
-        res.render('jobs', { jobs });
+        const [trades] = await pool.query(
+            `SELECT trade FROM valid_trades
+             ORDER BY trade ASC`
+        );
+        res.render('jobs', { jobs, trades });
     } catch (err) {
         // Returns Error
         console.error('Error loading jobs:', err);
