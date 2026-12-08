@@ -74,7 +74,7 @@ app.get('/', async (req, res) => {
 
 // Add a route for the login page
 app.get('/login', (req, res) => {
-    res.render('login', { error: null });
+    res.render('login', { error: null, username:'' });
 })
 
 // Processes And Verifies The Login
@@ -83,15 +83,23 @@ app.post('/login', (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
 
+    if (!username || !password) {
+        return res.render('login', {
+            error: 'Please enter both a username and a password.',
+            username: username || ''
+        });
+    }
+
     if (username === process.env.ADMIN_USER &&
         password === process.env.ADMIN_PASSWORD) {
 
             req.session.loggedIn = true;
             app.locals.isAdmin = true;
-
             res.redirect('/add-job');
     } else {
-        res.render('login', { error: 'Invalid username or password'});
+        res.render('login', { error: 'Invalid username or password', 
+            username: username
+        });
     }
 });
 
